@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes commandes{% endblock %}
+
+{% block body %}
+    <div class="container" style="margin-top:180px; margin-bottom:60px;">
+        <h2 class="mb-4">Mes commandes</h2>
+
+        {% if orders is empty %}
+            <div class="alert alert-info">
+                Aucune commande pour le moment.
+            </div>
+        {% else %}
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <strong>Historique des commandes</strong>
+                </div>
+                <ul class="list-group list-group-flush">
+                    {% for order in orders %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold">
+                                    {{ order.id }} – {{ order.createdAt|date('d/m/Y H:i') }}
+                                </div>
+                                <small class="text-muted">
+                                    Statut : {{ order.status ?? 'En cours' }}
+                                </small>
+                            </div>
+                            <div class="text-end">
+                                <div class="fs-5 text-danger fw-bold">
+                                    {{ order.total }} €
+                                </div>
+                                {# bouton de détail (à créer plus tard) #}
+                                {# <a href="{{ path('app_order_show', {id: order.id}) }}" class="btn btn-sm btn-outline-primary mt-1">
+                                    Détails
+                                   </a> #}
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends 'base_auth.html.twig' %}
+
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<section class="vh-100" style="margin-top:80px;">
+  <div class="container-fluid h-custom">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+
+      {# Colonne image à gauche #}
+      <div class="col-md-9 col-lg-6 col-xl-5 mb-4 mb-lg-0">
+       <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.webp"
+             class="img-fluid" alt="Connexion">
+      </div>
+
+      {# Colonne formulaire #}
+      <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+
+        {% if error %}
+          <div class="alert alert-danger">
+            {{ error.messageKey|trans(error.messageData, 'security') }}
+          </div>
+        {% endif %}
+
+        {% if app.user %}
+          <div class="alert alert-info mb-3">
+            Connecté en tant que {{ app.user.userIdentifier }},
+            <a href="{{ path('app_logout') }}">Logout</a>
+          </div>
+        {% endif %}
+
+        <form method="post">
+          <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start mb-3">
+            <p class="lead fw-normal mb-0 me-3">Se connecter avec</p>
+            <button type="button" class="btn btn-primary btn-floating mx-1">
+              <i class="fa fa-facebook-f"></i>
+            </button>
+            <button type="button" class="btn btn-primary btn-floating mx-1">
+              <i class="fa fa-twitter"></i>
+            </button>
+            <button type="button" class="btn btn-primary btn-floating mx-1">
+              <i class="fa fa-linkedin"></i>
+            </button>
+          </div>
+
+          <div class="divider d-flex align-items-center my-4">
+            <p class="text-center fw-bold mx-3 mb-0">Ou</p>
+          </div>
+
+          {# Email #}
+          <div class="form-outline mb-4">
+            <input type="email"
+                   id="loginEmail"
+                   name="email"
+                   class="form-control form-control-lg"
+                   placeholder="Votre adresse email"
+                   value="{{ last_username }}"
+                   autocomplete="email"
+                   required autofocus>
+            <label class="form-label" for="loginEmail">Adresse email</label>
+          </div>
+
+          {# Mot de passe #}
+          <div class="form-outline mb-3">
+            <input type="password"
+                   id="loginPassword"
+                   name="password"
+                   class="form-control form-control-lg"
+                   placeholder="Mot de passe"
+                   autocomplete="current-password"
+                   required>
+            <label class="form-label" for="loginPassword">Mot de passe</label>
+          </div>
+
+          {# CSRF #}
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="form-check mb-0">
+              <input class="form-check-input me-2" type="checkbox" name="_remember_me" id="rememberMe">
+              <label class="form-check-label" for="rememberMe">
+                Se souvenir de moi
+              </label>
+            </div>
+            <a href="#" class="text-body">Mot de passe oublié ?</a>
+          </div>
+
+          <div class="text-center text-lg-start mt-4 pt-2">
+            <button type="submit" class="btn btn-primary btn-lg"
+                    style="padding-left: 2.5rem; padding-right: 2.5rem;">
+              Se connecter
+            </button>
+            <p class="small fw-bold mt-2 pt-1 mb-0">
+              Pas encore de compte ?
+              <a href="{{ path('app_register') }}" class="link-danger">S’inscrire</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  {# Bandeau bas optionnel #}
+  <div class="d-flex flex-column flex-md-row text-center text-md-start justify-content-between
+              py-4 px-4 px-xl-5 bg-primary">
+    <div class="text-white mb-3 mb-md-0">
+      Copyright © 2025. All rights reserved.
+    </div>
+    <div>
+      <a href="#!" class="text-white me-4"><i class="fa fa-facebook-f"></i></a>
+      <a href="#!" class="text-white me-4"><i class="fa fa-twitter"></i></a>
+      <a href="#!" class="text-white me-4"><i class="fa fa-google"></i></a>
+      <a href="#!" class="text-white"><i class="fa fa-linkedin"></i></a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

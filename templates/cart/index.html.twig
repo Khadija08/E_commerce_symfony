@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Panier{% endblock %}
+
+{% block body %}
+    <div style="margin-top:180px;"></div>  {# simple espace vide de test #}
+
+    <div class="container mb-5">
+        <h2 class="mb-4">Mon panier</h2>
+
+        {% if items is empty %}
+            <div class="alert alert-info">
+                Votre panier est vide.
+            </div>
+        {% else %}
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Produit</th>
+                        <th class="text-center">Quantité</th>
+                        <th class="text-end">Prix</th>
+                        <th class="text-end">Sous-total</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for row in items %}
+                        <tr>
+                            <td>{{ row.product.name }}</td>
+                            <td class="text-center">{{ row.quantity }}</td>
+                            <td class="text-end">{{ row.product.price }} €</td>
+                            <td class="text-end">{{ row.subtotal }} €</td>
+                            <td class="text-center">
+                                <a href="{{ path('app_cart_remove', {id: row.product.id}) }}"
+                                   class="btn btn-sm btn-outline-danger">
+                                    Retirer
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <h4>Total : <span class="text-danger">{{ total }} €</span></h4>
+
+                <div class="d-flex gap-2">
+                    <a href="{{ path('app_cart_clear') }}"
+                       class="btn btn-outline-secondary"
+                       onclick="return confirm('Voulez-vous vraiment vider le panier ?');">
+                        Vider le panier
+                    </a>
+
+                    <a href="{{ path('app_cart_checkout') }}"
+                       class="btn btn-danger">
+                        Valider la commande
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

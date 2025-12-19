@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Confirmation de commande{% endblock %}
+
+{% block body %}
+    <h1>Merci pour votre commande</h1>
+
+    <p>Numéro de commande : {{ order.id }}</p>
+    <p>Total : {{ order.total }} €</p>
+
+    <p><a href="{{ path('app_shop') }}">Retour à la boutique</a></p>
+{% endblock %}

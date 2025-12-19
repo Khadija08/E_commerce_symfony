@@ -1,0 +1,11 @@
+{{ form_start(form) }}
+    {{ form_row(form.name) }}
+    {{ form_row(form.description) }}
+    {{ form_row(form.price) }}
+    {{ form_row(form.stock) }}
+    {{ form_row(form.imageUrl) }}
+
+    <button class="btn btn-primary mt-3">
+        {{ button_label|default('Enregistrer') }}
+    </button>
+{{ form_end(form) }}

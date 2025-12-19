@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Colo Shop{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{{ asset('styles/bootstrap4/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('plugins/font-awesome-4.7.0/css/font-awesome.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/main_styles.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/responsive.css') }}">
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+<div class="super_container">
+    {% block body %}{% endblock %}
+</div>
+
+<script src="{{ asset('js/jquery-3.2.1.min.js') }}"></script>
+<script src="{{ asset('styles/bootstrap4/popper.js') }}"></script>
+<script src="{{ asset('styles/bootstrap4/bootstrap.min.js') }}"></script>
+<script src="{{ asset('plugins/easing/easing.js') }}"></script>
+{% block javascripts %}{% endblock %}
+</body>
+</html>
